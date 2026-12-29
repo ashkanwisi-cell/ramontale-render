@@ -1,0 +1,20 @@
+name: render
+on:
+  workflow_dispatch:
+  push: { branches: [main], paths: [job.json, .github/workflows/render.yml] }
+permissions: { contents: read }
+jobs:
+  frames:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix: { part: [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20] }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node studio/render.mjs video tea --mode=final --n=48 --scale=1 --raw --shard=${{ matrix.part }}/20 --budget=19800
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "frames-${{ matrix.part }}", path: cache/tea, retention-days: 3 }
