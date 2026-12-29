@@ -1,0 +1,19 @@
+<!doctype html><html lang="fa"><meta charset="utf-8"><title>studio</title><style>
+@font-face{font-family:Shabnam;src:url(fonts/Shabnam-Bold.woff2);font-weight:700}
+@font-face{font-family:Shabnam;src:url(fonts/Shabnam-Medium.woff2);font-weight:500}
+body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#000;font-family:Shabnam,Tahoma,sans-serif;font-weight:700}
+canvas,#raw{display:block;width:1080px;height:1920px}#raw{position:absolute;left:0;top:0}#raw:not([src]){display:none}#hud{position:absolute;left:0;top:0;width:1080px;height:1920px;direction:rtl}
+/* four fixed text pieces: dots, title, tag, caption. Never move them. */
+.dots{position:absolute;top:62px;width:100%;display:flex;gap:18px;justify-content:center}.dots i{width:16px;height:16px;border-radius:9px;background:#fff9;box-shadow:0 1px 4px #0006}.dots i.on{width:46px;background:var(--dot)}
+.pill{position:absolute;left:540px;white-space:nowrap;background:var(--cream);color:var(--ink);border:5px solid var(--line);border-radius:99px;box-shadow:0 10px 0 var(--line);line-height:1.5}
+.title{top:125px;font-size:56px;padding:14px 54px}.cap{top:1500px;font-size:46px;padding:7px 44px}
+.tag{position:absolute;top:290px;right:44px;background:var(--accent);color:#fff;font-size:40px;line-height:1.5;padding:6px 28px;border:4px solid var(--line);border-radius:18px;box-shadow:0 7px 0 var(--line);white-space:nowrap}
+</style><script type="importmap">{"imports":{"three":"./three/three.module.js"}}</script>
+<img id="raw"><div id="hud"><div class="dots"></div><div class="pill title"></div><div class="tag"></div><div class="pill cap"></div></div>
+<script type="module">
+import {Studio} from './kit.js';import './materials.js';
+const q=new URLSearchParams(location.search),get=async u=>{const r=await fetch(u);if(!r.ok)throw new Error(u+' پیدا نشد');return r.json()};
+try{const s=q.get('scene'),style=await get('style.json'),film=await get(`scenes/${s}/film.json`),k=new Studio(style,q.get('hud')?.05:+(q.get('scale')||1),q.get('quality')||'full'),hudOnly=q.get('hud');
+if(hudOnly)k.setFilm(film,{});else{const m=await import(`./scenes/${s}/world.js`);k.start(await m.default(k),film)}if(q.get('guides')){const f=style.frame,b=(t,h,c,n)=>`<div style="position:absolute;left:0;right:0;top:${t*100}%;height:${h*100}%;border:3px dashed ${c};box-sizing:border-box;color:${c};font-size:26px">${n}</div>`;document.querySelector('#hud').insertAdjacentHTML('beforeend',b(f.subject[0],f.subject[1]-f.subject[0],'#0f8','سوژه')+Object.entries(f.crops).map(([n,h])=>b((1-h)/2,h,'#08f',n)).join('')+'<div style="position:absolute;inset:0;background:linear-gradient(90deg,transparent 33.2%,#fff8 33.2% 33.5%,transparent 33.5% 66.5%,#fff8 66.5% 66.8%,transparent 66.8%),linear-gradient(transparent 33.2%,#fff8 33.2% 33.4%,transparent 33.4% 66.6%,#fff8 66.6% 66.8%,transparent 66.8%)"></div>')}
+await Promise.all([700,500].map(w=>document.fonts.load(w+' 50px Shabnam','سلام')));window.studio=k;window.ready=true}catch(e){window.fail=String(e.stack||e)}
+</script></html>

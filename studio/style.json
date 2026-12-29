@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "name": "سینمایی مینیاتوری فارسی",
+  "video": { "width": 1080, "height": 1920, "fps": 24, "shutter": 0.5 },
+  "look": { "exposure": 1.04, "saturation": 1.1, "contrast": 1.06, "bloom": 0.36, "vignette": 0.24, "warmth": 0.018 },
+  "lens": { "ews": 28, "ws": 35, "mws": 42, "ms": 50, "mcu": 60, "cu": 70, "ecu": 85, "macro": 100 },
+  "fstop": { "ews": 5.6, "ws": 4, "mws": 2.8, "ms": 2.4, "mcu": 2.2, "cu": 2.4, "ecu": 2.8, "macro": 3.2 },
+  "motion": { "handheld": 0.0035, "whip": 0.36, "through": 0.9, "rack": 0.4, "maxSpeed": 1.1, "ease": "inOut" },
+  "frame": { "subject": [0.25, 0.74], "side": 0.05, "captionBand": [0.77, 0.85], "titleBottom": 0.14, "crops": { "4:5": 0.703, "3:4": 0.75 } },
+  "text": { "font": "Shabnam", "titleMax": 28, "captionMax": 30, "tagMax": 18, "cream": "#faf6ea", "ink": "#17130c", "line": "#1c180f", "accent": "#e8930a", "dot": "#f5a20a" },
+  "ambient": { "diffuse": 0.12, "specular": 0.34 },
+  "defaultLight": "golden",
+  "lights": {
+    "golden":    { "el": 27, "az": -62, "sun": 5.0, "sky": 1.7, "env": 0.38, "sunColor": "#ffdcae", "size": 0.05 },
+    "daylight":  { "el": 48, "az": -45, "sun": 4.2, "sky": 2.0, "env": 0.42, "sunColor": "#fff1dc", "size": 0.045 },
+    "overcast":  { "el": 62, "az": -30, "sun": 0.9, "sky": 3.2, "env": 0.6, "sunColor": "#eef3ff", "size": 0.5, "zenith": "#8fa3b5", "horizon": "#dfe6ea", "cloud": 1, "disc": 0 },
+    "macro":     { "el": 34, "az": -70, "sun": 4.4, "sky": 2.2, "env": 0.45, "sunColor": "#ffe6c4", "size": 0.12 },
+    "studio":    { "kind": "studio", "el": 46, "az": -48, "sun": 2.5, "sky": 1.2, "env": 0.55, "sunColor": "#fff4e6", "size": 0.22, "zenith": "#3b4048", "horizon": "#8d949c", "ground": "#6d6a66" },
+    "product":   { "kind": "studio", "el": 58, "az": 35, "sun": 3.0, "sky": 2.4, "env": 1.0, "sunColor": "#ffffff", "size": 0.35, "zenith": "#d9dde2", "horizon": "#f2f2ef", "ground": "#d8d5cf" },
+    "interior":  { "kind": "studio", "el": 24, "az": -78, "sun": 4.6, "sky": 0.9, "env": 0.5, "sunColor": "#ffe2b8", "size": 0.09, "zenith": "#4a4038", "horizon": "#7d6c5a", "ground": "#4f3d2d" },
+    "dramatic":  { "kind": "studio", "el": 30, "az": -105, "sun": 6.0, "sky": 0.45, "env": 0.35, "sunColor": "#ffd2a0", "size": 0.08, "zenith": "#15181e", "horizon": "#2c3038", "ground": "#1c1a18" },
+    "night":     { "el": 38, "az": -60, "sun": 1.1, "sky": 0.7, "env": 0.35, "sunColor": "#a9c4ff", "size": 0.03, "zenith": "#0a1836", "horizon": "#2b4470", "ground": "#141d20", "cloud": 0.35, "disc": 0.05 },
+    "technical": { "kind": "studio", "el": 56, "az": -30, "sun": 2.8, "sky": 2.6, "env": 0.7, "sunColor": "#ffffff", "size": 0.25, "zenith": "#a9bccb", "horizon": "#dfe8ec", "ground": "#9fb0ba" }
+  }
+}

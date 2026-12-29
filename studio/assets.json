@@ -1,0 +1,29 @@
+{
+ "schema": 1,
+ "note": "هر فایل بیرونی این‌جا ثبت می‌شود: مجوز، منبع و اثر انگشت. doctor آن‌ها را بررسی می‌کند.",
+ "assets": [
+  {
+   "id": "three",
+   "version": "0.169.0",
+   "license": "MIT",
+   "source": "https://github.com/mrdoob/three.js",
+   "purpose": "موتور سه‌بعدی",
+   "files": {
+    "three/three.module.js": "146616a81f09f9176ddd",
+    "three/jsm/RoundedBoxGeometry.js": "733be0781fb97169ddcc",
+    "three/jsm/BufferGeometryUtils.js": "5f018a316195cb4c411e"
+   }
+  },
+  {
+   "id": "shabnam",
+   "version": "همراه فایل کاربر",
+   "license": "SIL OFL 1.1",
+   "source": "https://github.com/rastikerdar/shabnam-font",
+   "purpose": "فونت همه‌ی نوشته‌ها",
+   "files": {
+    "fonts/Shabnam-Bold.woff2": "ad96043a31da1131ef91",
+    "fonts/Shabnam-Medium.woff2": "31e2b6c21f71aa398544"
+   }
+  }
+ ]
+}

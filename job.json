@@ -1,0 +1,10 @@
+{
+ "scene": "tea",
+ "mode": "final",
+ "n": 48,
+ "scale": 1,
+ "frames": 144,
+ "done": 0,
+ "engine": "2fb67a11b81c42b695c4",
+ "command": "node studio/render.mjs video tea --mode=final --n=48 --scale=1 --raw --shard=1/1"
+}
