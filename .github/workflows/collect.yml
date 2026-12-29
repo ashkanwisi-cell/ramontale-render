@@ -1,0 +1,18 @@
+name: collect
+on:
+  workflow_dispatch:
+  workflow_run: { workflows: [render], types: [completed] }
+permissions: { contents: write, actions: read }
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    env: { GH_TOKEN: "${{ github.token }}", R: "${{ github.repository }}" }
+    steps:
+      - run: |
+          ID=$(gh run list -R $R -w render -L 1 --json databaseId -q '.[0].databaseId')
+          mkdir out && gh run download $ID -R $R -p 'frames-*' -D parts
+          find parts -name '*.jpg' -exec cp {} out/ \;
+          ls out | wc -l
+          cd out && git init -q -b frames && git add . 
+          git -c user.name=render -c user.email=render@users.noreply.github.com commit -qm "frames of run $ID"
+          git push -f https://x-access-token:$GH_TOKEN@github.com/$R.git frames
